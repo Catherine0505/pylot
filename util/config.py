@@ -363,7 +363,8 @@ class FHDict(HDict):
         with self._fileop():
             val = get_nested(self._data, key, sep=self._sep)
             if isinstance(val, dict):
-                val = self.__class__(self._path, prefix=key, _sep=self._sep)
+                val = self.__class__(self._path, prefix=parse_key(self._prefix) + (key,), 
+                                     _sep=self._sep)
             return val
 
     def __iter__(self):
